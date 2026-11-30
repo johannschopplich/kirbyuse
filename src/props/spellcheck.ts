@@ -6,4 +6,4 @@ export const spellcheck = {
     type: Boolean,
     default: true,
   },
-};
+}

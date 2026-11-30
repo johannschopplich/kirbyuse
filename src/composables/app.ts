@@ -1,8 +1,8 @@
-import { usePanel } from "./panel";
+import { usePanel } from './panel'
 
 /**
  * Returns the Panel's Vue application.
  */
 export function useApp() {
-  return usePanel().app;
+  return usePanel().app
 }

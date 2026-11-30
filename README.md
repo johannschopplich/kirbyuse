@@ -35,12 +35,12 @@ Kirby's global `window.panel` object is the main Panel instance, including all m
 
 ```vue
 <script setup>
-import { usePanel } from "kirbyuse";
+import { usePanel } from 'kirbyuse'
 
-const panel = usePanel();
+const panel = usePanel()
 
 function greet() {
-  panel.notification.success("Kirby is awesome!");
+  panel.notification.success('Kirby is awesome!')
   //                 ^? (property) PanelNotification.success: (success?: string | PanelNotificationOptions) => PanelNotificationDefaults
 }
 </script>
@@ -61,14 +61,14 @@ Your editor shows IntelliSense for every method call. TypeScript is not required
 In an Options API component, call `usePanel()` in a lifecycle hook like `mounted`:
 
 ```js
-import { usePanel } from "kirbyuse";
+import { usePanel } from 'kirbyuse'
 
 export default {
   mounted() {
-    const panel = usePanel();
-    panel.notification.success("Guten Tag!");
+    const panel = usePanel()
+    panel.notification.success('Guten Tag!')
   },
-};
+}
 ```
 
 ### Augment the `window.panel` Object
@@ -77,10 +77,10 @@ To get type hints on `window.panel` itself, without the `usePanel` import, impor
 
 ```js
 // Once, in your main entry file
-import "kirbyuse";
+import 'kirbyuse'
 
 // In any component
-window.panel.notification.success("Kirby is awesome!");
+window.panel.notification.success('Kirby is awesome!')
 //                        ^? (property) PanelNotification.success: (success?: string | PanelNotificationOptions) => PanelNotificationDefaults
 ```
 
@@ -90,20 +90,20 @@ The import also types the Panel's global properties, such as `this.$panel` and `
 
 ```vue
 <script setup>
-import { useContent, usePanel } from "kirbyuse";
-import { field } from "kirbyuse/props";
-import { watch } from "vue";
+import { useContent, usePanel } from 'kirbyuse'
+import { field } from 'kirbyuse/props'
+import { watch } from 'vue'
 
-const props = defineProps({ ...field });
-const panel = usePanel();
-const { currentContent } = useContent();
+const props = defineProps({ ...field })
+const panel = usePanel()
+const { currentContent } = useContent()
 
 watch(currentContent, (newContent) => {
-  console.log("Content has changed:", newContent);
-});
+  console.log('Content has changed:', newContent)
+})
 
 function handleClick() {
-  panel.notification.success("Composition API is awesome!");
+  panel.notification.success('Composition API is awesome!')
 }
 </script>
 
@@ -133,15 +133,13 @@ For assets that should load on demand, register them once and resolve them by fi
 `createSharedRequest` fetches a value once for every component that asks: concurrent calls share one request, later calls get the cached value, and a failed request is retried on the next call.
 
 ```ts
-import { createSharedRequest, usePanel } from "kirbyuse";
+import { createSharedRequest, usePanel } from 'kirbyuse'
 
-const fieldsets = createSharedRequest(() =>
-  usePanel().api.get("my-plugin/fieldsets"),
-);
+const fieldsets = createSharedRequest(() => usePanel().api.get('my-plugin/fieldsets'))
 
-await fieldsets.get();
+await fieldsets.get()
 // Fetch again on the next `get()`, e.g. after a license activation
-fieldsets.clear();
+fieldsets.clear()
 ```
 
 ### Share State Across Components
@@ -149,13 +147,13 @@ fieldsets.clear();
 `createGlobalState`, adapted from [VueUse](https://vueuse.org/shared/createglobalstate/), runs a state factory once and shares its state with every component, across Vue instances. The factory runs in its own detached effect scope, so its watchers and computeds outlive every component that uses the state – even the one that calls `createGlobalState`.
 
 ```ts
-import { createGlobalState } from "kirbyuse";
-import { ref } from "vue";
+import { createGlobalState } from 'kirbyuse'
+import { ref } from 'vue'
 
 export const useTranslationState = createGlobalState(() => {
-  const isTranslating = ref(false);
-  return { isTranslating };
-});
+  const isTranslating = ref(false)
+  return { isTranslating }
+})
 ```
 
 ### Mock the Panel Outside Kirby
@@ -167,13 +165,13 @@ Outside Kirby – in a docs site rendering a plugin's components, or in a test �
 3. `window.panel`.
 
 ```ts
-import { providePanel, setActivePanel } from "kirbyuse";
+import { providePanel, setActivePanel } from 'kirbyuse'
 
 // Once, e.g. in a Nuxt plugin or a test setup file.
-setActivePanel(mockPanel);
+setActivePanel(mockPanel)
 
 // In a component's `setup()`, for its descendants only.
-providePanel(scenePanel);
+providePanel(scenePanel)
 ```
 
 Type a mock as `Panel`, which `kirbyuse` re-exports from [kirby-types](https://github.com/johannschopplich/kirby-types).
@@ -204,10 +202,10 @@ Import the composables from `kirbyuse`. Import the prop definitions, such as [`f
 Returns Kirby's Panel API for making HTTP requests to the backend, a shortcut to `usePanel().api`.
 
 ```ts
-import { useApi } from "kirbyuse";
+import { useApi } from 'kirbyuse'
 
-const api = useApi();
-await api.get("pages/my-page");
+const api = useApi()
+await api.get('pages/my-page')
 ```
 
 ### `useApp`
@@ -215,12 +213,12 @@ await api.get("pages/my-page");
 Returns the Panel's Vue application, the result of `createApp()` and a shortcut to `usePanel().app`.
 
 ```ts
-import { useApp } from "kirbyuse";
+import { useApp } from 'kirbyuse'
 
-const app = useApp();
+const app = useApp()
 // Register a component or reach the global properties
-app.component("k-my-component", MyComponent);
-console.log(app.config.globalProperties.$helper);
+app.component('k-my-component', MyComponent)
+console.log(app.config.globalProperties.$helper)
 ```
 
 ### `useBlock`
@@ -229,8 +227,8 @@ Returns `field`, `open`, and `update`, the methods of Kirby's default block comp
 
 ```vue
 <script setup>
-import { useBlock } from "kirbyuse";
-import { computed } from "vue";
+import { useBlock } from 'kirbyuse'
+import { computed } from 'vue'
 
 // Props and emits are inherited from Kirby's default block component
 const props = defineProps({
@@ -240,21 +238,21 @@ const props = defineProps({
   fieldset: Object,
   id: String,
   name: String,
-});
-const emit = defineEmits(["update"]);
+})
+const emit = defineEmits(['update'])
 
 // Initialize block utilities
-const { field, open, update } = useBlock(props, emit);
+const { field, open, update } = useBlock(props, emit)
 
 // Access field configuration (e.g., get the `marks` option from a `caption` field)
-const captionMarks = computed(() => field("caption", { marks: true }).marks);
+const captionMarks = computed(() => field('caption', { marks: true }).marks)
 
 // Access block content
-const source = computed(() => props.content?.source?.[0]);
+const source = computed(() => props.content?.source?.[0])
 
 // Update block content
 function updateCaption(newCaption) {
-  update({ caption: newCaption });
+  update({ caption: newCaption })
 }
 </script>
 ```
@@ -266,20 +264,19 @@ function updateCaption(newCaption) {
 Returns reactive getters for the content of the current view, and `update` to change it.
 
 ```ts
-import { useContent } from "kirbyuse";
-import { watch } from "vue";
+import { useContent } from 'kirbyuse'
+import { watch } from 'vue'
 
-const { currentContent, contentChanges, hasChanges, isEditable, update } =
-  useContent();
+const { currentContent, contentChanges, hasChanges, isEditable, update } = useContent()
 
 // Watch for content changes
 watch(currentContent, (newContent) => {
-  console.log("Content changed:", newContent);
-});
+  console.log('Content changed:', newContent)
+})
 
 // Update the content of the current view, if the editor may change it
 if (isEditable.value) {
-  update({ excerpt: "Hello, Kirby!" });
+  update({ excerpt: 'Hello, Kirby!' })
 }
 ```
 
@@ -296,22 +293,22 @@ if (isEditable.value) {
 `openTextDialog` opens a confirmation dialog and resolves `true` when the editor confirms, `false` otherwise. `openFieldsDialog` opens a form dialog and resolves with the submitted values, or with `undefined` when the dialog closes without a submit.
 
 ```ts
-import { useDialog } from "kirbyuse";
+import { useDialog } from 'kirbyuse'
 
-const { openTextDialog, openFieldsDialog } = useDialog();
+const { openTextDialog, openFieldsDialog } = useDialog()
 
-const isOk = await openTextDialog("Are you sure?");
-console.log(isOk); // -> true or false
+const isOk = await openTextDialog('Are you sure?')
+console.log(isOk) // -> true or false
 
 const fields = {
   email: {
-    type: "email",
-    label: "Email",
+    type: 'email',
+    label: 'Email',
   },
-};
+}
 
-const result = await openFieldsDialog({ fields });
-console.log(result); // -> { email: "..." }, or undefined if cancelled
+const result = await openFieldsDialog({ fields })
+console.log(result) // -> { email: "..." }, or undefined if cancelled
 ```
 
 `openFieldsDialog` takes these options:
@@ -329,15 +326,15 @@ console.log(result); // -> { email: "..." }, or undefined if cancelled
 Returns `t`, which picks the value for the current Panel language from a translation object keyed by language code. In most cases, use `usePanel().t`, Kirby's built-in translation function.
 
 ```ts
-import { useI18n } from "kirbyuse";
+import { useI18n } from 'kirbyuse'
 
-const { t } = useI18n();
+const { t } = useI18n()
 
 // Simple string
-t("Hello"); // -> "Hello"
+t('Hello') // -> "Hello"
 
 // Translation object
-t({ en: "Hello", de: "Hallo" }); // -> Returns value based on current Panel language
+t({ en: 'Hello', de: 'Hallo' }) // -> Returns value based on current Panel language
 ```
 
 Without an entry for the current Panel language, `t` returns the first value of the object.
@@ -349,10 +346,10 @@ Returns the reactive Kirby Panel object with type hints: `window.panel` inside t
 Call `usePanel()` inside a component, not at the top level of the plugin's entry file, where `window.panel` only registers plugins and has no services yet.
 
 ```ts
-import { usePanel } from "kirbyuse";
+import { usePanel } from 'kirbyuse'
 
-const panel = usePanel();
-panel.notification.success("Success!");
+const panel = usePanel()
+panel.notification.success('Success!')
 ```
 
 ### `usePanelEvent`
@@ -360,11 +357,11 @@ panel.notification.success("Success!");
 Listens to a Panel event until the component unmounts or the effect scope stops. Outside a component or effect scope, such as in an async callback, the listener is never removed.
 
 ```ts
-import { usePanelEvent } from "kirbyuse";
+import { usePanelEvent } from 'kirbyuse'
 
-usePanelEvent("content.publish", () => {
-  console.log("Published");
-});
+usePanelEvent('content.publish', () => {
+  console.log('Published')
+})
 ```
 
 ### `useHelpers`
@@ -372,10 +369,10 @@ usePanelEvent("content.publish", () => {
 Returns the internal Panel helpers, a shortcut to `usePanel().app.config.globalProperties.$helper`. See the [Lab documentation](https://lab.getkirby.com/public/lab/internals/helpers/) for details.
 
 ```ts
-import { useHelpers } from "kirbyuse";
+import { useHelpers } from 'kirbyuse'
 
-const helpers = useHelpers();
-helpers.link.detect("https://getkirby.com");
+const helpers = useHelpers()
+helpers.link.detect('https://getkirby.com')
 ```
 
 ### `useLibrary`
@@ -383,10 +380,10 @@ helpers.link.detect("https://getkirby.com");
 Returns the internal Kirby Panel libraries (dayjs, colors and autosize), a shortcut to `usePanel().app.config.globalProperties.$library`. See the Lab documentation for [colors](https://lab.getkirby.com/public/lab/internals/library.colors) and [dayjs](https://lab.getkirby.com/public/lab/internals/library.dayjs).
 
 ```ts
-import { useLibrary } from "kirbyuse";
+import { useLibrary } from 'kirbyuse'
 
-const library = useLibrary();
-library.dayjs(); // now
+const library = useLibrary()
+library.dayjs() // now
 ```
 
 ### `toIntlLocale`
@@ -394,10 +391,10 @@ library.dayjs(); // now
 `Intl` rejects Kirby's translation codes such as `pt_BR` or `sr@latin`. `toIntlLocale` converts them to BCP 47 locales:
 
 ```ts
-import { toIntlLocale, usePanel } from "kirbyuse";
+import { toIntlLocale, usePanel } from 'kirbyuse'
 
-const locale = toIntlLocale(usePanel().translation.code); // "pt_BR" -> "pt-BR"
-new Intl.DateTimeFormat(locale).format(new Date());
+const locale = toIntlLocale(usePanel().translation.code) // "pt_BR" -> "pt-BR"
+new Intl.DateTimeFormat(locale).format(new Date())
 ```
 
 ### `field`
@@ -405,9 +402,9 @@ new Intl.DateTimeFormat(locale).format(new Date());
 Props Kirby passes to a custom field component, matching the Panel's `Field.vue`:
 
 ```ts
-import { field } from "kirbyuse/props";
+import { field } from 'kirbyuse/props'
 
-const props = defineProps({ ...field });
+const props = defineProps({ ...field })
 ```
 
 The individual field props such as `label`, `disabled` or `required` are exported as well, so a component can pick only what it needs.
@@ -417,9 +414,9 @@ The individual field props such as `label`, `disabled` or `required` are exporte
 Props Kirby passes to a custom block component, matching the Panel's default block type: `content`, `fieldset`, `disabled`, `endpoints`, and `id`.
 
 ```ts
-import { block } from "kirbyuse/props";
+import { block } from 'kirbyuse/props'
 
-const props = defineProps({ ...block });
+const props = defineProps({ ...block })
 ```
 
 ## How It Works

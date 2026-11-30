@@ -1,4 +1,4 @@
-import { usePanel } from "./panel";
+import { usePanel } from './panel'
 
 /**
  * Returns translation utility functions.
@@ -18,16 +18,16 @@ import { usePanel } from "./panel";
  * ```
  */
 export function useI18n() {
-  const panel = usePanel();
+  const panel = usePanel()
 
   function t(value?: string | Record<string, string>) {
-    if (!value || typeof value === "string") return value;
-    return value[panel.translation.code] ?? Object.values(value)[0];
+    if (!value || typeof value === 'string') return value
+    return value[panel.translation.code] ?? Object.values(value)[0]
   }
 
   return {
     t,
-  };
+  }
 }
 
 /**
@@ -40,5 +40,5 @@ export function useI18n() {
  * ```
  */
 export function toIntlLocale(translationCode: string): string {
-  return translationCode.replace("_", "-").replace("@latin", "-Latn");
+  return translationCode.replace('_', '-').replace('@latin', '-Latn')
 }

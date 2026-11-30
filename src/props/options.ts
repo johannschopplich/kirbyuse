@@ -7,4 +7,4 @@ export const options = {
     default: () => [],
     type: Array,
   },
-};
+}

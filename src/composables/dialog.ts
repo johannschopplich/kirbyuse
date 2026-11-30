@@ -1,11 +1,11 @@
-import type { HtmlString, KirbyFieldProps } from "kirby-types";
-import { hasInjectionContext } from "vue";
-import { usePanel } from "./panel";
+import type { HtmlString, KirbyFieldProps } from 'kirby-types'
+import { hasInjectionContext } from 'vue'
+import { usePanel } from './panel'
 
 /**
  * @see https://github.com/getkirby/kirby/blob/main/panel/src/mixins/dialog.js
  */
-export type DialogSize = "small" | "default" | "medium" | "large" | "huge";
+export type DialogSize = 'small' | 'default' | 'medium' | 'large' | 'huge'
 
 /**
  * Any theme can be suffixed with `-icon` to only color the icon.
@@ -14,49 +14,49 @@ export type DialogSize = "small" | "default" | "medium" | "large" | "huge";
  */
 export type ButtonTheme =
   // Semantic themes
-  | "positive"
-  | "negative"
-  | "info"
-  | "notice"
-  | "warning"
-  | "passive"
-  | "error"
-  | "love"
-  | "text"
+  | 'positive'
+  | 'negative'
+  | 'info'
+  | 'notice'
+  | 'warning'
+  | 'passive'
+  | 'error'
+  | 'love'
+  | 'text'
   // Color themes
-  | "red"
-  | "orange"
-  | "yellow"
-  | "blue"
-  | "pink"
-  | "green"
-  | "aqua"
-  | "purple"
-  | "gray"
-  | "white"
+  | 'red'
+  | 'orange'
+  | 'yellow'
+  | 'blue'
+  | 'pink'
+  | 'green'
+  | 'aqua'
+  | 'purple'
+  | 'gray'
+  | 'white'
   // Special themes
-  | "dark"
-  | "code"
-  | "empty"
-  | "none"
-  | `${string}-icon`;
+  | 'dark'
+  | 'code'
+  | 'empty'
+  | 'none'
+  | `${string}-icon`
 
 /**
  * @see https://github.com/getkirby/kirby/blob/main/panel/src/components/Navigation/Button.vue
  */
 export interface DialogButtonProps {
-  text?: string;
-  icon?: string;
-  theme?: ButtonTheme;
-  disabled?: boolean;
-  variant?: "filled" | "dimmed";
+  text?: string
+  icon?: string
+  theme?: ButtonTheme
+  disabled?: boolean
+  variant?: 'filled' | 'dimmed'
 }
 
-export type DialogFieldProps = Partial<Omit<KirbyFieldProps, "type">> & {
-  type: string;
+export type DialogFieldProps = Partial<Omit<KirbyFieldProps, 'type'>> & {
+  type: string
   /** Additional field-type-specific properties. */
-  [key: string]: unknown;
-};
+  [key: string]: unknown
+}
 
 /**
  * @see https://github.com/getkirby/kirby/blob/main/panel/src/components/Dialogs/FormDialog.vue
@@ -66,31 +66,31 @@ export interface FieldsDialogProps<T = Record<string, any>, R = T> {
    * Dialog width.
    * @default "medium"
    */
-  size?: DialogSize;
+  size?: DialogSize
   /**
    * Submit button configuration. Can be:
    * - `false` to hide the button
    * - A string for the button text
    * - An object with button props
    */
-  submitButton?: false | string | DialogButtonProps;
-  cancelButton?: false | string | DialogButtonProps;
+  submitButton?: false | string | DialogButtonProps
+  cancelButton?: false | string | DialogButtonProps
   /**
    * Optional text shown above the fields.
    */
-  text?: string | HtmlString;
+  text?: string | HtmlString
   /**
    * Empty state message if no fields are defined.
    */
-  empty?: string;
+  empty?: string
   /**
    * Field definitions as object (keyed by field name) or array.
    */
-  fields?: Record<string, DialogFieldProps> | DialogFieldProps[];
+  fields?: Record<string, DialogFieldProps> | DialogFieldProps[]
   /**
    * Initial values for the fields.
    */
-  value?: Partial<T>;
+  value?: Partial<T>
   /**
    * Custom submit handler. Controls dialog closing behavior.
    * - Return `false` to keep the dialog open (e.g., validation failed)
@@ -133,7 +133,7 @@ export interface FieldsDialogProps<T = Record<string, any>, R = T> {
    * })
    * ```
    */
-  onSubmit?: (value: T) => R | false | Promise<R | false>;
+  onSubmit?: (value: T) => R | false | Promise<R | false>
 }
 
 /**
@@ -141,7 +141,7 @@ export interface FieldsDialogProps<T = Record<string, any>, R = T> {
  */
 export function useDialog() {
   // Outside a component, the opener resolves the Panel late: Kirby swaps its plugin stub for the real Panel after plugins load.
-  const setupPanel = hasInjectionContext() ? usePanel() : undefined;
+  const setupPanel = hasInjectionContext() ? usePanel() : undefined
 
   /**
    * Returns a promise that resolves when the dialog is closed.
@@ -155,25 +155,25 @@ export function useDialog() {
    * ```
    */
   function openTextDialog(text: string | HtmlString) {
-    let result = false;
+    let result = false
 
     return new Promise<boolean>((resolve) => {
-      const panel = setupPanel ?? usePanel();
+      const panel = setupPanel ?? usePanel()
 
       panel.dialog.open({
-        component: "k-text-dialog",
+        component: 'k-text-dialog',
         props: { text },
         on: {
           submit: () => {
-            result = true;
-            panel.dialog.close();
+            result = true
+            panel.dialog.close()
           },
           closed: () => {
-            resolve(result);
+            resolve(result)
           },
         },
-      });
-    });
+      })
+    })
   }
 
   /**
@@ -195,56 +195,56 @@ export function useDialog() {
    * ```
    */
   function openFieldsDialog<T extends Record<string, any>, R>(
-    props: Omit<FieldsDialogProps<T, R>, "onSubmit"> & {
-      onSubmit: (value: T) => R | false | Promise<R | false>;
+    props: Omit<FieldsDialogProps<T, R>, 'onSubmit'> & {
+      onSubmit: (value: T) => R | false | Promise<R | false>
     },
-  ): Promise<R | undefined>;
+  ): Promise<R | undefined>
   function openFieldsDialog<T extends Record<string, any>>(
-    props: Omit<FieldsDialogProps<T, T>, "onSubmit">,
-  ): Promise<T | undefined>;
+    props: Omit<FieldsDialogProps<T, T>, 'onSubmit'>,
+  ): Promise<T | undefined>
   function openFieldsDialog<T extends Record<string, any>, R = T>(
     props: FieldsDialogProps<T, R>,
   ): Promise<R | T | undefined> {
-    let result: R | T | undefined;
-    const { onSubmit, ...dialogProps } = props;
+    let result: R | T | undefined
+    const { onSubmit, ...dialogProps } = props
 
     return new Promise<R | T | undefined>((resolve) => {
-      const panel = setupPanel ?? usePanel();
+      const panel = setupPanel ?? usePanel()
 
       panel.dialog.open({
-        component: "k-form-dialog",
+        component: 'k-form-dialog',
         props: dialogProps,
         on: {
           submit: async (event: unknown) => {
-            const value = event as T;
+            const value = event as T
 
             if (onSubmit) {
               try {
-                const submitResult = await onSubmit(value);
+                const submitResult = await onSubmit(value)
                 if (submitResult === false) {
-                  return; // Keep dialog open.
+                  return // Keep dialog open.
                 }
-                result = submitResult as R;
+                result = submitResult as R
               } catch (error) {
-                console.error(error);
-                return; // Keep dialog open on error.
+                console.error(error)
+                return // Keep dialog open on error.
               }
             } else {
-              result = value as unknown as R;
+              result = value as unknown as R
             }
 
-            panel.dialog.close();
+            panel.dialog.close()
           },
           closed: () => {
-            resolve(result);
+            resolve(result)
           },
         },
-      });
-    });
+      })
+    })
   }
 
   return {
     openTextDialog,
     openFieldsDialog,
-  };
+  }
 }

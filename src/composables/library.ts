@@ -1,4 +1,4 @@
-import { useApp } from "./app";
+import { useApp } from './app'
 
 /**
  * Returns the internal Kirby Panel libraries (dayjs, colors and autosize).
@@ -7,5 +7,5 @@ import { useApp } from "./app";
  * @see https://lab.getkirby.com/public/lab/internals/library.dayjs
  */
 export function useLibrary() {
-  return useApp().config.globalProperties.$library;
+  return useApp().config.globalProperties.$library
 }

@@ -5,6 +5,6 @@ export const layout = {
    */
   layout: {
     type: String,
-    default: "list",
+    default: 'list',
   },
-};
+}

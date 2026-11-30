@@ -34,4 +34,4 @@ export const block = {
    * A unique ID for the block
    */
   id: String,
-};
+}

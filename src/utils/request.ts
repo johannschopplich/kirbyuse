@@ -1,6 +1,6 @@
 export interface SharedRequest<T> {
-  get: () => Promise<T>;
-  clear: () => void;
+  get: () => Promise<T>
+  clear: () => void
 }
 
 /**
@@ -15,24 +15,22 @@ export interface SharedRequest<T> {
  * await fieldsets.get()
  * ```
  */
-export function createSharedRequest<T>(
-  fetcher: () => Promise<T>,
-): SharedRequest<T> {
-  let request: Promise<T> | undefined;
+export function createSharedRequest<T>(fetcher: () => Promise<T>): SharedRequest<T> {
+  let request: Promise<T> | undefined
 
   return {
     get() {
       if (!request) {
         const pending = fetcher().catch((error) => {
-          if (request === pending) request = undefined;
-          throw error;
-        });
-        request = pending;
+          if (request === pending) request = undefined
+          throw error
+        })
+        request = pending
       }
-      return request;
+      return request
     },
     clear() {
-      request = undefined;
+      request = undefined
     },
-  };
+  }
 }
