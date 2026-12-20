@@ -189,8 +189,8 @@ importers:
         specifier: ^1.0.0
         version: 1.11.23
       kirby-types:
-        specifier: ^2.1.0
-        version: 2.1.0(dayjs@1.11.23)(prosemirror-commands@1.7.2)(prosemirror-inputrules@1.7.0)(prosemirror-model@1.25.13)(prosemirror-schema-list@1.6.1)(prosemirror-state@1.4.4)(prosemirror-view@1.44.4)(vue@3.5.48(typescript@6.0.3))
+        specifier: ^2.1.1
+        version: 2.1.1(dayjs@1.11.23)(prosemirror-commands@1.7.2)(prosemirror-inputrules@1.7.0)(prosemirror-model@1.25.13)(prosemirror-schema-list@1.6.1)(prosemirror-state@1.4.4)(prosemirror-view@1.44.4)(vue@3.5.48(typescript@6.0.3))
       prosemirror-view:
         specifier: ^1.41.4
         version: 1.44.4
@@ -1512,8 +1512,8 @@ packages:
   keyv@5.6.0:
     resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
 
-  kirby-types@2.1.0:
-    resolution: {integrity: sha512-Qf1C6ocjaQ+JRYGKNCGiAiQb7EjF3IRjYtzmeAoyUNplGRM6yfrIdvMbTGubNHjz3+9TJBxoOxK5J+IAiXNBzA==}
+  kirby-types@2.1.1:
+    resolution: {integrity: sha512-lAp4Zd5HRVBtsEZRnbQcev2P6q3cmTzEB5Dzfe+aK41Xf8sTZ3SyB7JSd9oNjLK+HiYTPED5Gc3MBecyGv4HfQ==}
     peerDependencies:
       dayjs: ^1.11.13
       prosemirror-commands: ^1.7.1
@@ -3502,7 +3502,7 @@ snapshots:
     dependencies:
       '@keyv/serialize': 1.1.1
 
-  kirby-types@2.1.0(dayjs@1.11.23)(prosemirror-commands@1.7.2)(prosemirror-inputrules@1.7.0)(prosemirror-model@1.25.13)(prosemirror-schema-list@1.6.1)(prosemirror-state@1.4.4)(prosemirror-view@1.44.4)(vue@3.5.48(typescript@6.0.3)):
+  kirby-types@2.1.1(dayjs@1.11.23)(prosemirror-commands@1.7.2)(prosemirror-inputrules@1.7.0)(prosemirror-model@1.25.13)(prosemirror-schema-list@1.6.1)(prosemirror-state@1.4.4)(prosemirror-view@1.44.4)(vue@3.5.48(typescript@6.0.3)):
     optionalDependencies:
       dayjs: 1.11.23
       prosemirror-commands: 1.7.2
